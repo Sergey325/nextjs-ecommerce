@@ -40,7 +40,12 @@ export async function POST(
                         productId: item.product.id,
                     },
                 },
-                unit_amount: +((item.product.price-item.product.price/100*item.product.sale).toFixed(2)) * 100,
+                unit_amount: Math.round(
+                    +((
+                        item.product.price -
+                        item.product.price / 100 * item.product.sale
+                    ).toFixed(2)) * 100
+                ),
             },
         })
         if(!item.product.immediatelyAvailable) estShippingTime = Shipping.freeOutOfStock
